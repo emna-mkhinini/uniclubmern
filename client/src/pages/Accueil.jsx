@@ -1,0 +1,100 @@
+import { useState, useEffect } from 'react';
+
+import { useSelector, useDispatch } from 'react-redux';
+
+import { Link } from 'react-router-dom';
+
+import { setEvents } from '../redux/eventSlice';
+
+import api from '../services/api';
+
+import Header from '../components/Header';
+import EventCard from '../components/EventCard';
+
+export default function Accueil() {
+
+    const dispatch = useDispatch();
+
+    const events = useSelector(
+        (state) => state.events.items
+    );
+
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+
+        document.title = 'UniClub - Accueil';
+
+        const fetchEvents = async () => {
+
+            try {
+
+                const res = await api.get('/events');
+
+                dispatch(setEvents(res.data.events));
+
+            } catch (err) {
+
+                setError('Impossible de charger les événements');
+
+            } finally {
+
+                setLoading(false);
+            }
+        };
+
+        fetchEvents();
+
+    }, [dispatch]);
+
+    return (
+
+        <main>
+
+            <Header
+                titre="Bienvenue sur UniClub"
+                sousTitre="Découvrez les événements et ateliers de votre club."
+            />
+
+        
+
+            <div className="section-header">
+
+                <h2>Découvrez nos événements</h2>
+
+                <Link to="/events" className="btn-theme-toggle">
+                    Voir tous
+                </Link>
+
+            </div>
+
+            {loading && <p>Chargement...</p>}
+
+            {error && <p className="error">{error}</p>}
+
+            {!loading && !error && (
+
+                <div className="event-grid">
+
+                    {events.slice(0, 3).map((event) => (
+
+                        <EventCard
+                            key={event._id}
+                            event={event}
+                        />
+
+                    ))}
+
+                </div>
+
+            )}
+
+            {!loading && !error && events.length === 0 && (
+                <p>Aucun événement disponible.</p>
+            )}
+
+        </main>
+    );
+}
