@@ -37,7 +37,7 @@ const getEventById = async (req, res) => {
     try {
 
         const event = await Event.findById(req.params.id)
-            .populate('participants', 'name email');
+            .populate('participants', 'name');
 
         if (!event) {
             return res.status(404).json({
