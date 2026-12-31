@@ -54,7 +54,12 @@ export default function Login() {
 
             }));
 
-            navigate('/events');
+            // L'admin va vers son tableau de bord, le membre vers les événements
+            if (user.role === 'admin') {
+                navigate('/admin');
+            } else {
+                navigate('/events');
+            }
 
         } catch (err) {
 
