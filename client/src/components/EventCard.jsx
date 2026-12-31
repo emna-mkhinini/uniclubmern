@@ -1,10 +1,7 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getEventImage } from '../utils/eventImage';
 
 export default function EventCard({ event }) {
-
-    const [showDetails, setShowDetails] = useState(false);
 
     return (
 
@@ -39,16 +36,6 @@ export default function EventCard({ event }) {
                     👥 {event.participants?.length || 0}
                     {' participants'}
                 </p>
-
-                {showDetails && (
-
-                    <p className="event-description">
-                        {event.description}
-                    </p>
-
-                )}
-
-             
 
                 <Link
                     to={`/events/${event._id}`}
