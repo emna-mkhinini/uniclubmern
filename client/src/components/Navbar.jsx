@@ -125,7 +125,9 @@ useEffect(() => {
 
                     <>
 
-               
+                        <NavLink to="/login">
+                            Connexion
+                        </NavLink>
 
                         <NavLink
                             to="/register"
