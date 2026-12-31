@@ -1,13 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import api from '../../services/api';
 
 export default function Dashboard() {
-
-    const { user } = useSelector(
-        state => state.auth
-    );
 
     const [stats, setStats] = useState({
         events: 0,
