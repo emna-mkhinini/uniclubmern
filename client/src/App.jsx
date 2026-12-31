@@ -21,6 +21,8 @@ import EventEdit from './pages/admin/EventEdit';
 import WorkshopManage from './pages/admin/WorkshopManage';
 import WorkshopCreate from './pages/admin/WorkshopCreate';
 import WorkshopEdit from './pages/admin/WorkshopEdit';
+
+import AdminLayout from './layout/AdminLayout';
 import './index.css';
 import './App.css';
 
@@ -84,51 +86,54 @@ export default function App() {
                     path="*"
                     element={<NotFound />}
                 />
-              
-            
 
-<Route element={<ProtectedRoute admin={true} />}>
+            </Route>
 
-    <Route
-        path="admin"
-        element={<Dashboard />}
-    />
+            {/* Routes administrateur : sans la barre du haut */}
+            <Route element={<ProtectedRoute admin={true} />}>
+                <Route element={<AdminLayout />}>
 
-    <Route
-        path="admin/events"
-        element={<EventManage />}
-    />
+                    <Route
+                        path="admin"
+                        element={<Dashboard />}
+                    />
 
-    <Route
-        path="admin/events/create"
-        element={<EventCreate />}
-    />
+                    <Route
+                        path="admin/events"
+                        element={<EventManage />}
+                    />
 
-    <Route
-        path="admin/events/:id/edit"
-        element={<EventEdit />}
-    />
-    <Route
-        path="admin/workshops"
-        element={<WorkshopManage />}
-    />
+                    <Route
+                        path="admin/events/create"
+                        element={<EventCreate />}
+                    />
 
-    <Route
-        path="admin/workshops/create"
-        element={<WorkshopCreate />}
-    />
+                    <Route
+                        path="admin/events/:id/edit"
+                        element={<EventEdit />}
+                    />
 
-    <Route
-        path="admin/workshops/:id/edit"
-        element={<WorkshopEdit />}
-    />
-    <Route
-    path="admin/users"
-    element={<AdminUsers />}
-/>
+                    <Route
+                        path="admin/workshops"
+                        element={<WorkshopManage />}
+                    />
 
-</Route>
+                    <Route
+                        path="admin/workshops/create"
+                        element={<WorkshopCreate />}
+                    />
 
+                    <Route
+                        path="admin/workshops/:id/edit"
+                        element={<WorkshopEdit />}
+                    />
+
+                    <Route
+                        path="admin/users"
+                        element={<AdminUsers />}
+                    />
+
+                </Route>
             </Route>
 
         </Routes>
