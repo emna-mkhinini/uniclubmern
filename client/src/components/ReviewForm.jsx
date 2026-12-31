@@ -22,7 +22,7 @@ export default function ReviewForm({
 
             <label>Note :</label>
 
-            <div className="stars">
+            <div className="star-rating">
 
                 {[1, 2, 3, 4, 5].map(note => (
 
@@ -31,8 +31,8 @@ export default function ReviewForm({
                         type="button"
                         className={
                             note <= form.rating
-                                ? 'star selected'
-                                : 'star'
+                                ? 'active'
+                                : ''
                         }
                         onClick={() => setForm(prev => ({
                             ...prev,
