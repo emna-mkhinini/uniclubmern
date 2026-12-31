@@ -1,6 +1,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const mongoose = require('mongoose');
 
 dotenv.config();
 
@@ -40,6 +41,18 @@ app.get('/', (req, res) => {
 
     res.json({
         message: "API UniClub"
+    });
+
+});
+
+// Vérifier que l'API et la base de données fonctionnent
+app.get('/api/health', (req, res) => {
+
+    res.status(200).json({
+        status: 'OK',
+        database: mongoose.connection.readyState === 1
+            ? 'connected'
+            : 'disconnected'
     });
 
 });

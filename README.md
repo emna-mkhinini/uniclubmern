@@ -161,6 +161,7 @@ Les informations confidentielles sont stockées dans des variables d'environneme
 | GET | /api/workshops | Liste des ateliers |
 | GET | /api/profiles/me | Profil personnel |
 | GET | /api/reviews | Liste des avis |
+| GET | /api/health | État de l'API et de la base de données |
 
 ## 10. Installation et exécution locale
 
