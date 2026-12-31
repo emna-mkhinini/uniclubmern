@@ -49,6 +49,12 @@ export default function Accueil() {
 
     }, [dispatch]);
 
+    // Garder les 3 prochains événements, du plus proche au plus loin
+    const prochains = events
+        .filter(event => new Date(event.date) >= new Date())
+        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        .slice(0, 3);
+
     return (
 
         <main>
@@ -61,8 +67,31 @@ export default function Accueil() {
         
 
             <div className="section-header">
+                <h2>Comment ça marche ?</h2>
+            </div>
 
-                <h2>Découvrez nos événements</h2>
+            <section className="stats-grid">
+
+                <div className="stat-card">
+                    <h3>1. Inscrivez-vous</h3>
+                    <p>Créez votre compte en quelques secondes.</p>
+                </div>
+
+                <div className="stat-card">
+                    <h3>2. Participez</h3>
+                    <p>Choisissez un événement et rejoignez-le.</p>
+                </div>
+
+                <div className="stat-card">
+                    <h3>3. Donnez votre avis</h3>
+                    <p>Partagez votre expérience avec les autres.</p>
+                </div>
+
+            </section>
+
+            <div className="section-header">
+
+                <h2>Prochains événements</h2>
 
                 <Link to="/events" className="btn-theme-toggle">
                     Voir tous
@@ -78,7 +107,7 @@ export default function Accueil() {
 
                 <div className="event-grid">
 
-                    {events.slice(0, 3).map((event) => (
+                    {prochains.map((event) => (
 
                         <EventCard
                             key={event._id}
@@ -91,8 +120,8 @@ export default function Accueil() {
 
             )}
 
-            {!loading && !error && events.length === 0 && (
-                <p>Aucun événement disponible.</p>
+            {!loading && !error && prochains.length === 0 && (
+                <p>Aucun événement à venir.</p>
             )}
 
         </main>
