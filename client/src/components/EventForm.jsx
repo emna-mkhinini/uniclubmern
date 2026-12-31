@@ -100,6 +100,14 @@ export default function EventForm({
                     Technologie
                 </option>
 
+                <option value="Robotique">
+                    Robotique
+                </option>
+
+                <option value="Entrepreneuriat">
+                    Entrepreneuriat
+                </option>
+
                 <option value="Formation">
                     Formation
                 </option>
