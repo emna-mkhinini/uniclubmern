@@ -3,21 +3,21 @@ export function getEventImage(category) {
     switch (category) {
 
         case 'Technologie':
-            return '/images/hackathon.png';
+            return '/images/hackathon.jpg';
 
         case 'Robotique':
-            return '/images/robotique.png';
+            return '/images/robotique.jpg';
 
         case 'Entrepreneuriat':
-            return '/images/startup.png';
+            return '/images/startup.jpg';
 
         case 'Sport':
-            return '/images/sport.png';
+            return '/images/sport.jpg';
 
         case 'Culture':
-            return '/images/culture.png';
+            return '/images/culture.jpg';
 
         default:
-            return '/images/default-event.png';
+            return '/images/default-event.jpg';
     }
 }

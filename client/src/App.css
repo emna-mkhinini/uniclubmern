@@ -166,7 +166,7 @@ hr {
             rgba(15, 23, 42, 0.10),
             rgba(15, 23, 42, 0.10)
         ),
-        url('/images/campus.png');
+        url('/images/campus.jpg');
 
     background-size: cover;
     background-position: center;
@@ -1901,7 +1901,7 @@ td img {
             rgba(30, 27, 75, 0.65),
             rgba(30, 27, 75, 0.65)
         ),
-        url('/images/campus2.png');
+        url('/images/campus2.jpg');
 
     background-size: cover;
     background-position: center;
@@ -2294,7 +2294,7 @@ td img {
             rgba(30, 27, 75, 0.15),
             rgba(30, 27, 75, 0.85)
         ),
-        url('/images/campus.png');
+        url('/images/campus.jpg');
 
     background-size: cover;
     background-position: center;
