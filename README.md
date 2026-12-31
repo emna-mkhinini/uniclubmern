@@ -107,7 +107,7 @@ UniClub/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
-│   │   ├── layouts/
+│   │   ├── layout/
 │   │   ├── pages/
 │   │   ├── redux/
 │   │   ├── services/
