@@ -145,12 +145,9 @@ const registerUser = async (req, res) => {
         }
 
         // Vérifier la longueur du mot de passe
-        if (
-            password.length < 6 ||
-            Buffer.byteLength(password, 'utf8') > 72
-        ) {
+        if (password.length < 6) {
             return res.status(400).json({
-                message: "Mot de passe : minimum 6 caractères et maximum 72 octets"
+                message: "Le mot de passe doit contenir au moins 6 caractères"
             });
         }
 
@@ -358,8 +355,7 @@ const updatePassword = async (req, res) => {
             typeof oldPassword !== 'string' ||
             typeof newPassword !== 'string' ||
             !oldPassword ||
-            newPassword.length < 6 ||
-            Buffer.byteLength(newPassword, 'utf8') > 72
+            newPassword.length < 6
         ) {
             return res.status(400).json({
                 message: "Mot de passe invalide"

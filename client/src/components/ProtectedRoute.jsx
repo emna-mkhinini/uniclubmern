@@ -1,8 +1,8 @@
 import { useSelector } from 'react-redux';
 
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
-export default function ProtectedRoute({ admin = false }) {
+export default function ProtectedRoute({ children, admin = false }) {
 
     const { user, token } = useSelector(
         (state) => state.auth
@@ -18,5 +18,5 @@ export default function ProtectedRoute({ admin = false }) {
         return <Navigate to="/" replace />;
     }
 
-    return <Outlet />;
+    return children;
 }

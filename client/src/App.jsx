@@ -65,22 +65,32 @@ export default function App() {
 
                 {/* Routes protégées */}
 
-                <Route element={<ProtectedRoute />}>
-
-                    <Route
-                        path="account"
-                        element={<MyAccount />}
-                    />
-                    <Route
-                  path="my-events"
-                  element={<MyEvents />}
+                <Route
+                    path="account"
+                    element={
+                        <ProtectedRoute>
+                            <MyAccount />
+                        </ProtectedRoute>
+                    }
                 />
 
                 <Route
-                 path="my-profile"
-                 element={<MyProfile />}
+                    path="my-events"
+                    element={
+                        <ProtectedRoute>
+                            <MyEvents />
+                        </ProtectedRoute>
+                    }
                 />
-                </Route>
+
+                <Route
+                    path="my-profile"
+                    element={
+                        <ProtectedRoute>
+                            <MyProfile />
+                        </ProtectedRoute>
+                    }
+                />
 
                 <Route
                     path="*"
@@ -90,50 +100,54 @@ export default function App() {
             </Route>
 
             {/* Routes administrateur : sans la barre du haut */}
-            <Route element={<ProtectedRoute admin={true} />}>
-                <Route element={<AdminLayout />}>
+            <Route
+                element={
+                    <ProtectedRoute admin={true}>
+                        <AdminLayout />
+                    </ProtectedRoute>
+                }
+            >
 
-                    <Route
-                        path="admin"
-                        element={<Dashboard />}
-                    />
+                <Route
+                    path="admin"
+                    element={<Dashboard />}
+                />
 
-                    <Route
-                        path="admin/events"
-                        element={<EventManage />}
-                    />
+                <Route
+                    path="admin/events"
+                    element={<EventManage />}
+                />
 
-                    <Route
-                        path="admin/events/create"
-                        element={<EventCreate />}
-                    />
+                <Route
+                    path="admin/events/create"
+                    element={<EventCreate />}
+                />
 
-                    <Route
-                        path="admin/events/:id/edit"
-                        element={<EventEdit />}
-                    />
+                <Route
+                    path="admin/events/:id/edit"
+                    element={<EventEdit />}
+                />
 
-                    <Route
-                        path="admin/workshops"
-                        element={<WorkshopManage />}
-                    />
+                <Route
+                    path="admin/workshops"
+                    element={<WorkshopManage />}
+                />
 
-                    <Route
-                        path="admin/workshops/create"
-                        element={<WorkshopCreate />}
-                    />
+                <Route
+                    path="admin/workshops/create"
+                    element={<WorkshopCreate />}
+                />
 
-                    <Route
-                        path="admin/workshops/:id/edit"
-                        element={<WorkshopEdit />}
-                    />
+                <Route
+                    path="admin/workshops/:id/edit"
+                    element={<WorkshopEdit />}
+                />
 
-                    <Route
-                        path="admin/users"
-                        element={<AdminUsers />}
-                    />
+                <Route
+                    path="admin/users"
+                    element={<AdminUsers />}
+                />
 
-                </Route>
             </Route>
 
         </Routes>

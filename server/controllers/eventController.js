@@ -224,21 +224,25 @@ const deleteEvent = async (req, res) => {
 const joinEvent = async (req, res) => {
     try {
 
-        const event = await Event.findByIdAndUpdate(
-            req.params.id,
-            {
-                $addToSet: {
-                    participants: req.user._id
-                }
-            },
-            { new: true }
-        ).populate('participants', 'name');
+        const event = await Event.findById(req.params.id);
 
         if (!event) {
             return res.status(404).json({
                 message: "Événement introuvable"
             });
         }
+
+        // Vérifier si le membre participe déjà
+        const dejaInscrit = event.participants.find(
+            id => id.toString() === req.user._id.toString()
+        );
+
+        if (!dejaInscrit) {
+            event.participants.push(req.user._id);
+            await event.save();
+        }
+
+        await event.populate('participants', 'name');
 
         res.status(200).json({
             message: "Participation enregistrée",
@@ -263,21 +267,22 @@ const joinEvent = async (req, res) => {
 const leaveEvent = async (req, res) => {
     try {
 
-        const event = await Event.findByIdAndUpdate(
-            req.params.id,
-            {
-                $pull: {
-                    participants: req.user._id
-                }
-            },
-            { new: true }
-        ).populate('participants', 'name');
+        const event = await Event.findById(req.params.id);
 
         if (!event) {
             return res.status(404).json({
                 message: "Événement introuvable"
             });
         }
+
+        // Garder tous les participants sauf le membre connecté
+        event.participants = event.participants.filter(
+            id => id.toString() !== req.user._id.toString()
+        );
+
+        await event.save();
+
+        await event.populate('participants', 'name');
 
         res.status(200).json({
             message: "Participation annulée",
